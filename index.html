@@ -106,7 +106,7 @@
 
         .reviews-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
             gap: 1.25rem;
         }
         .review-card {
@@ -126,7 +126,7 @@
             padding: 5rem 1.5rem;
         }
         .how-grid {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
             gap: 1.5rem; margin-top: 3rem;
         }
         .how-card {
@@ -150,7 +150,7 @@
         .books-section { padding: 5rem 1.5rem; background: #f2f0eb; }
         .books-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
             gap: 1.5rem;
             margin-top: 3rem;
         }
@@ -315,6 +315,16 @@
             color: var(--ink); text-align: center;
         }
 
+
+        /* ---- MOBILE FIXES (checked 2026-12-21) ---- */
+        @media (max-width: 767px) {
+            .wa-btn { bottom: 6.5rem; }
+            #stickyCta { padding-left: 1.25rem; padding-right: 1.25rem; max-width: calc(100vw - 2rem); }
+        }
+        @media (max-width: 480px) {
+            nav .buy-nav-btn { padding-left: 0.85rem; padding-right: 0.85rem; font-size: 0.8rem; white-space: nowrap; }
+        }
+
         /* ---- ANIMATIONS ---- */
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(20px); }
@@ -367,7 +377,7 @@
                 <a href="#faq" class="hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-indigo-500 rounded px-1">FAQ</a>
                 <a href="#contact" class="hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-indigo-500 rounded px-1">Support</a>
             </div>
-            <button onclick="buyBundle()" class="bg-[var(--accent)] text-white font-extrabold text-sm px-6 py-2.5 rounded-xl shadow-md shadow-indigo-600/20 hover:-translate-y-0.5 transition-all cursor-pointer border-0 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500">
+            <button onclick="buyBundle()" class="buy-nav-btn bg-[var(--accent)] text-white font-extrabold text-sm px-6 py-2.5 rounded-xl shadow-md shadow-indigo-600/20 hover:-translate-y-0.5 transition-all cursor-pointer border-0 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500">
                 Get All 10 Cases — $19.99
             </button>
         </div>
@@ -683,7 +693,7 @@
             <div class="section-label">Look Inside — Free Preview</div>
             <h2 class="section-title">Sample Pages from Case #1</h2>
             <p class="section-sub" style="margin:0 auto 2rem;">See the writing, the illustrations and how each mystery begins — free, no email needed.</p>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1rem;">
                 <img src="https://agentpeel-delivery.vercel.app/images/preview/case1-01.jpg" alt="Case 1 preview page 1" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--border);">
                 <img src="https://agentpeel-delivery.vercel.app/images/preview/case1-02.jpg" alt="Case 1 preview page 2" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--border);">
                 <img src="https://agentpeel-delivery.vercel.app/images/preview/case1-03.jpg" alt="Case 1 preview page 3" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--border);">
