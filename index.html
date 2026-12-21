@@ -21,15 +21,27 @@
         });
 
         // Helper functions for checkout — מזהים מעודכנים ופעילים מחשבון ה-Live
-        function buyCase1() {
-            Paddle.Checkout.open({
-                items: [{ priceId: 'pri_01ktvwa50n4s0p5fc2yans0zny', quantity: 1 }]
-            });
+        // Per-case Paddle price IDs (verified in Paddle 2026-12-21; replace with new $2.99 price IDs when created)
+        const CASE_PRICES = {
+            1: 'pri_01macy9nr5zq5e280nvsg3tmyq',
+            2: 'pri_01macy8355r7ez22052vv0egrr',
+            3: 'pri_01macy7azfqp6bv97f1m92672r',
+            4: 'pri_01macy6gxq7t9yv1p3vq32dvp0',
+            5: 'pri_01macy5qdphd2q2hc18zbyqrw9',
+            6: 'pri_01macy4xnhwk1ht8w8d6f2vb04',
+            7: 'pri_01macy43q6f9yv3wxkr7466s7z',
+            8: 'pri_01macy3a0s6c5sj4gwdva7mx3n',
+            9: 'pri_01macy1q35sb9hev10yeybwxdz',
+            10: 'pri_01macy05cxd6m7jasqg31xqapn',
+        };
+        function buyCase(n) {
+            Paddle.Checkout.open({ items: [{ priceId: CASE_PRICES[n], quantity: 1 }] });
         }
+        function buyCase1() { buyCase(1); }
 
         function buyBundle() {
             Paddle.Checkout.open({
-                items: [{ priceId: 'pri_01kve0ry2ednjrka11w4q8xg23', quantity: 1 }]
+                items: [{ priceId: 'pri_01macyagmctr3mpvty1wea6b80', quantity: 1 }]
             });
         }
     </script>
@@ -608,54 +620,54 @@
             </div>
             <div class="books-grid">
                 <div class="book-card">
-                    <div class="book-img"><img src="images/file_1.webp" alt="Case File 1 book cover - Detective in the kitchen experiment testing baking powder"><span class="instant-badge">Instant Access</span></div>
-                    <div class="book-body"><div class="case-num">Case File #01</div><h3>Detective in the Kitchen</h3><p>A critical ingredient goes missing before the town bake-off. Solve the theft using chemical reaction testing.</p><div class="science-tag">🧪 Baking soda vs. baking powder — acid-base indicators</div></div>
-                    <div class="book-footer"><span class="book-price">$2.99</span><button onclick="buyCase1()" class="btn-buy focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500">Start Case #1 →</button></div>
+                    <div class="book-img"><img src="images/file_1.webp" alt="Case File 1 book cover - The Case of the Ruined Slime Fest"><span class="instant-badge">Instant Access</span></div>
+                    <div class="book-body"><div class="case-num">Case File #01</div><h3>The Case of the Ruined Slime Fest</h3><p>The school fundraiser's star attraction has turned into green soup. Four people were there last night — which one changed the slime?</p><div class="science-tag">🧪 Fair-test slime investigation</div></div>
+                    <div class="book-footer"><span class="book-price">$2.99</span><button onclick="buyCase(1)" class="btn-buy focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500">Start Case #1 →</button></div>
                 </div>
                 <div class="book-card">
-                    <div class="book-img"><img src="images/file_2.webp" alt="Case File 2 book cover - Invisible threat mystery showing thermal oxidation on a letter"><span class="instant-badge">Instant Access</span></div>
-                    <div class="book-body"><div class="case-num">Case File #02</div><h3>The Invisible Threat</h3><p>An anonymous message warns of a prank at the museum. Decipher the hidden note before time runs out!</p><div class="science-tag">🧪 Invisible ink — thermal & chemical oxidation with lemon juice</div></div>
-                    <div class="book-footer"><span class="book-price">$2.99</span><button onclick="buyCase1()" class="btn-buy focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500">Unlock Case →</button></div>
+                    <div class="book-img"><img src="images/file_2.webp" alt="Case File 2 book cover - The Mystery of the Changing Smoothie"><span class="instant-badge">Instant Access</span></div>
+                    <div class="book-body"><div class="case-num">Case File #02</div><h3>The Mystery of the Changing Smoothie</h3><p>The seal was still whole, but the smoothie was the wrong color. Compare four kitchen cups and check the prep card.</p><div class="science-tag">🧪 Red-cabbage colour indicator</div></div>
+                    <div class="book-footer"><span class="book-price">$2.99</span><button onclick="buyCase(2)" class="btn-buy focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500">Unlock Case →</button></div>
                 </div>
                 <div class="book-card">
-                    <div class="book-img"><img src="images/file_3.webp" alt="Case File 3 book cover - Paper chromatography ink testing on a threatening note"><span class="instant-badge">Instant Access</span></div>
-                    <div class="book-body"><div class="case-num">Case File #03</div><h3>The Pen-Testing Puzzle</h3><p>A threatening note was left on the teacher's desk. Analyze ink pigments from 4 pens to trace the author.</p><div class="science-tag">🧪 Paper chromatography — separating ink molecules</div></div>
-                    <div class="book-footer"><span class="book-price">$2.99</span><button onclick="buyCase1()" class="btn-buy focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500">Unlock Case →</button></div>
+                    <div class="book-img"><img src="images/file_3.webp" alt="Case File 3 book cover - The Case of the Panicked Pastry"><span class="instant-badge">Instant Access</span></div>
+                    <div class="book-body"><div class="case-num">Case File #03</div><h3>The Case of the Panicked Pastry</h3><p>One dough won't rise. The other won't stay in its bowl. Compare three cups and match Bruno's records.</p><div class="science-tag">🧪 Yeast, sugar and rising dough</div></div>
+                    <div class="book-footer"><span class="book-price">$2.99</span><button onclick="buyCase(3)" class="btn-buy focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500">Unlock Case →</button></div>
                 </div>
                 <div class="book-card">
-                    <div class="book-img"><img src="images/file_4.webp" alt="Case File 4 book cover - Liquid density tower containing honey, oil, and water layers"><span class="instant-badge">Instant Access</span></div>
-                    <div class="book-body"><div class="case-num">Case File #04</div><h3>The Great Fluid Heist</h3><p>A valuable cosmetic formula was mixed with water. Restore the layers and calculate the mass.</p><div class="science-tag">🧪 Density columns — oil, water, and honey</div></div>
-                    <div class="book-footer"><span class="book-price">$2.99</span><button onclick="buyCase1()" class="btn-buy focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500">Unlock Case →</button></div>
+                    <div class="book-img"><img src="images/file_4.webp" alt="Case File 4 book cover - The Mystery of the Backwards Garden"><span class="instant-badge">Instant Access</span></div>
+                    <div class="book-body"><div class="case-num">Case File #04</div><h3>The Mystery of the Backwards Garden</h3><p>The soil is wet — so why do the plants look thirsty? Compare two kinds of water and trace the hose.</p><div class="science-tag">🧪 Salt water and thirsty plants</div></div>
+                    <div class="book-footer"><span class="book-price">$2.99</span><button onclick="buyCase(4)" class="btn-buy focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500">Unlock Case →</button></div>
                 </div>
                 <div class="book-card">
-                    <div class="book-img"><img src="images/file_5.webp" alt="Case File 5 book cover - Frozen block of ice with clues embedded inside"><span class="instant-badge">Instant Access</span></div>
-                    <div class="book-body"><div class="case-num">Case File #05</div><h3>The Cold Case Breakdown</h3><p>A sculpture frozen in ice must be safely thawed without shattering the clue trapped inside.</p><div class="science-tag">🧪 Freezing point depression — salt variations</div></div>
-                    <div class="book-footer"><span class="book-price">$2.99</span><button onclick="buyCase1()" class="btn-buy focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500">Unlock Case →</button></div>
+                    <div class="book-img"><img src="images/file_5.webp" alt="Case File 5 book cover - The Case of the Frozen Soup Emergency"><span class="instant-badge">Instant Access</span></div>
+                    <div class="book-body"><div class="case-num">Case File #05</div><h3>The Case of the Frozen Soup Emergency</h3><p>The ice is solid. The soup is slush. Run a fair kitchen test with an adult, or use Brody's notebook.</p><div class="science-tag">🧪 Salt, ice baths and freezing</div></div>
+                    <div class="book-footer"><span class="book-price">$2.99</span><button onclick="buyCase(5)" class="btn-buy focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500">Unlock Case →</button></div>
                 </div>
                 <div class="book-card">
-                    <div class="book-img"><img src="images/file_6.webp" alt="Case File 6 book cover - Magnetic extraction of iron particles from commercial cereal"><span class="instant-badge">Instant Access</span></div>
-                    <div class="book-body"><div class="case-num">Case File #06</div><h3>The Cereal Mystery</h3><p>A hidden safe key fell inside a production bin. Isolate iron particles to retrieve it magnetically.</p><div class="science-tag">🧪 Magnetic iron extraction — from cereal</div></div>
-                    <div class="book-footer"><span class="book-price">$2.99</span><button onclick="buyCase1()" class="btn-buy focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500">Unlock Case →</button></div>
+                    <div class="book-img"><img src="images/file_6.webp" alt="Case File 6 book cover - The Mystery of the Magic Floating Egg"><span class="instant-badge">Instant Access</span></div>
+                    <div class="book-body"><div class="case-num">Case File #06</div><h3>The Mystery of the Magic Floating Egg</h3><p>One egg sank. One egg floated. Find out what can make the same egg sink or float.</p><div class="science-tag">🧪 Density — sink or float</div></div>
+                    <div class="book-footer"><span class="book-price">$2.99</span><button onclick="buyCase(6)" class="btn-buy focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500">Unlock Case →</button></div>
                 </div>
                 <div class="book-card">
-                    <div class="book-img"><img src="images/file_7.webp" alt="Case File 7 book cover - Chemical iodine starch testing on paper quality samples"><span class="instant-badge">Instant Access</span></div>
-                    <div class="book-body"><div class="case-num">Case File #07</div><h3>The Forged Certificate</h3><p>An award certificate was forged on cheap paper. Detect starch levels to prove the fake.</p><div class="science-tag">🧪 Iodine starch reactions — paper quality detection</div></div>
-                    <div class="book-footer"><span class="book-price">$2.99</span><button onclick="buyCase1()" class="btn-buy focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500">Unlock Case →</button></div>
+                    <div class="book-img"><img src="https://agentpeel-delivery.vercel.app/images/file_7.webp" alt="Case File 7 book cover - The Great Pancake Bubble Sabotage"><span class="instant-badge">Instant Access</span></div>
+                    <div class="book-body"><div class="case-num">Case File #07</div><h3>The Great Pancake Bubble Sabotage</h3><p>One bowl went flat. One bowl foamed. Use four small cups to compare two kitchen powders and two liquids.</p><div class="science-tag">🧪 Baking soda vs. baking powder</div></div>
+                    <div class="book-footer"><span class="book-price">$2.99</span><button onclick="buyCase(7)" class="btn-buy focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500">Unlock Case →</button></div>
                 </div>
                 <div class="book-card">
-                    <div class="book-img"><img src="images/file_8.webp" alt="Case File 8 book cover - Egg shell dissolved in vinegar decalcification experiment"><span class="instant-badge">Instant Access</span></div>
-                    <div class="book-body"><div class="case-num">Case File #08</div><h3>The Fragile Delivery</h3><p>A critical artifact must be transported in a custom shell that bounces but doesn't break.</p><div class="science-tag">🧪 Decalcification — eggshells dissolved in vinegar</div></div>
-                    <div class="book-footer"><span class="book-price">$2.99</span><button onclick="buyCase1()" class="btn-buy focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500">Unlock Case →</button></div>
+                    <div class="book-img"><img src="images/file_8.webp" alt="Case File 8 book cover - The Case of the Invisible Lemon Ink"><span class="instant-badge">Instant Access</span></div>
+                    <div class="book-body"><div class="case-num">Case File #08</div><h3>The Case of the Invisible Lemon Ink</h3><p>A blank map. Three suspect sleeves. Find out how a mark can hide on paper.</p><div class="science-tag">🧪 Invisible lemon ink</div></div>
+                    <div class="book-footer"><span class="book-price">$2.99</span><button onclick="buyCase(8)" class="btn-buy focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500">Unlock Case →</button></div>
                 </div>
                 <div class="book-card">
-                    <div class="book-img"><img src="images/file_9.webp" alt="Case File 9 book cover - Internal reflection demonstration bending light using a water stream"><span class="instant-badge">Instant Access</span></div>
-                    <div class="book-body"><div class="case-num">Case File #09</div><h3>The Laser Prism Vault</h3><p>A laser beam security route is misaligned. Build a water-bending light mechanism to fix it.</p><div class="science-tag">🧪 Total internal reflection — water stream light bending</div></div>
-                    <div class="book-footer"><span class="book-price">$2.99</span><button onclick="buyCase1()" class="btn-buy focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500">Unlock Case →</button></div>
+                    <div class="book-img"><img src="images/file_9.webp" alt="Case File 9 book cover - The Mystery of the Dancing Popcorn"><span class="instant-badge">Instant Access</span></div>
+                    <div class="book-body"><div class="case-num">Case File #09</div><h3>The Mystery of the Dancing Popcorn</h3><p>One cup keeps moving. One machine stays quiet. Compare kernels in flat and fizzy water.</p><div class="science-tag">🧪 Fizzy water and dancing kernels</div></div>
+                    <div class="book-footer"><span class="book-price">$2.99</span><button onclick="buyCase(9)" class="btn-buy focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500">Unlock Case →</button></div>
                 </div>
                 <div class="book-card">
-                    <div class="book-img"><img src="images/file_10.webp" alt="Case File 10 book cover - Capillary action bridging colored liquids together across paper towel tracks"><span class="instant-badge">Instant Access</span></div>
-                    <div class="book-body"><div class="case-num">Case File #10</div><h3>The Final Secret Link</h3><p>The ultimate villain leaves a dry paper trace. Bridge liquid colors without touching them to find the clue.</p><div class="science-tag">🧪 Capillary action — liquid absorption tracking</div></div>
-                    <div class="book-footer"><span class="book-price">$2.99</span><button onclick="buyCase1()" class="btn-buy focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500">Unlock Case →</button></div>
+                    <div class="book-img"><img src="https://agentpeel-delivery.vercel.app/images/file_10.webp" alt="Case File 10 book cover - The Case of the Unwanted Butter Monster"><span class="instant-badge">Instant Access</span></div>
+                    <div class="book-body"><div class="case-num">Case File #10</div><h3>The Case of the Unwanted Butter Monster</h3><p>One strange bowl. One last note from the Midnight Mixer. Compare two portions of cream to see what shaking can do.</p><div class="science-tag">🧪 Shaking cream into butter</div></div>
+                    <div class="book-footer"><span class="book-price">$2.99</span><button onclick="buyCase(10)" class="btn-buy focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500">Unlock Case →</button></div>
                 </div>
             </div>
 
