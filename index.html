@@ -701,6 +701,75 @@
         </div>
     </section>
 
+<section id="free-case" class="bg-white py-20 px-6 border-b border-[var(--border)]">
+  <div class="max-w-[720px] mx-auto text-center">
+    <div class="section-label">Free Case File</div>
+    <h2 class="section-title">Can Your Child Save the Ruined Slime?</h2>
+    <p class="section-sub" style="margin:0 auto 1rem;">
+      Get <strong>Case #1: The Case of the Ruined Slime Fest</strong> free by email —
+      the full 16-page printable mystery for ages 8–12. The story stops, your child
+      runs a real kitchen test with a grown-up, and the evidence names the culprit.
+    </p>
+    <p style="margin:0 auto 2rem;font-size:0.9rem;color:var(--muted);">
+      About one hour · Adult supervision · You will need PVA school glue and contact
+      lens solution (full materials list inside, page 2)
+    </p>
+
+    <form id="freeCaseForm" novalidate style="max-width:480px;margin:0 auto;text-align:left;">
+      <label class="field-label" for="freeCaseEmail" style="color:var(--muted);">Parent email address</label>
+      <input type="email" id="freeCaseEmail" name="email" required autocomplete="email"
+             placeholder="you@example.com"
+             style="width:100%;padding:0.85rem 1rem;border:1px solid var(--border);border-radius:12px;margin-bottom:0.75rem;">
+      <!-- Honeypot: hidden from humans, bots fill it in -->
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"
+             style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
+      <label style="display:flex;gap:0.5rem;align-items:flex-start;font-size:0.85rem;color:var(--muted);margin-bottom:1rem;">
+        <input type="checkbox" id="freeCaseConsent" required style="margin-top:0.2rem;">
+        <span>Email me the free case and a few follow-up tips about the other cases.
+        No spam, unsubscribe anytime. See our <a href="privacy.html" style="text-decoration:underline;">Privacy Policy</a>.</span>
+      </label>
+      <button type="submit" class="btn-buy" style="width:100%;">
+        Email Me the Free Case →
+      </button>
+      <p id="freeCaseStatus" role="status" aria-live="polite"
+         style="margin-top:1rem;text-align:center;font-weight:600;"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+(function () {
+  var form = document.getElementById('freeCaseForm');
+  if (!form) return;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var status = document.getElementById('freeCaseStatus');
+    var email = document.getElementById('freeCaseEmail').value.trim();
+    var consent = document.getElementById('freeCaseConsent').checked;
+    var honeypot = form.querySelector('input[name="website"]').value;
+    if (!email || email.indexOf('@') < 1) {
+      status.textContent = 'Please enter a valid email address.';
+      return;
+    }
+    if (!consent) {
+      status.textContent = 'Please tick the box so we may email you the case.';
+      return;
+    }
+    status.textContent = 'Sending…';
+    fetch('https://agentpeel-delivery.vercel.app/api/free-case', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, consent: true, website: honeypot, source: 'homepage' })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('failed');
+      form.reset();
+      status.textContent = 'Almost there — check your inbox and click the confirmation link, and Case #1 is yours.';
+    }).catch(function () {
+      status.textContent = 'Something went wrong. Please try again, or write to office@agentpeel.com.';
+    });
+  });
+})();
+</script>
 <section id="about" class="bg-white py-20 px-6 border-b border-[var(--border)]">
         <div class="max-w-[780px] mx-auto text-center">
             <div class="section-label">About the Creator</div>
