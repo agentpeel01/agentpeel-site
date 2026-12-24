@@ -1,6 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7M64KDWLC3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7M64KDWLC3');
+</script>
+<!-- Agent Peel measurement: first-touch UTM capture (session only) -->
+<script>
+(function () {
+  try {
+    var key = 'ap_utm_first_touch';
+    if (sessionStorage.getItem(key)) return; // first touch wins for the session
+    var q = new URLSearchParams(location.search), u = {}, found = false;
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
+      var v = (q.get(k) || '').trim().toLowerCase();
+      if (/^[a-z0-9][a-z0-9_-]{0,63}$/.test(v)) { u[k] = v; found = true; }
+    });
+    if (found) sessionStorage.setItem(key, JSON.stringify(u));
+  } catch (e) { /* measurement must never break the page */ }
+})();
+</script>
+<!-- End Google Tag Manager -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Refund Policy - Mindsparkids</title>
@@ -67,6 +91,7 @@
     </style>
 </head>
 <body>
+<!-- End Google Tag Manager (noscript) -->
 
 <div class="container">
     <h1>Refund Policy</h1>

@@ -1,6 +1,30 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7M64KDWLC3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7M64KDWLC3');
+</script>
+<!-- Agent Peel measurement: first-touch UTM capture (session only) -->
+<script>
+(function () {
+  try {
+    var key = 'ap_utm_first_touch';
+    if (sessionStorage.getItem(key)) return; // first touch wins for the session
+    var q = new URLSearchParams(location.search), u = {}, found = false;
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
+      var v = (q.get(k) || '').trim().toLowerCase();
+      if (/^[a-z0-9][a-z0-9_-]{0,63}$/.test(v)) { u[k] = v; found = true; }
+    });
+    if (found) sessionStorage.setItem(key, JSON.stringify(u));
+  } catch (e) { /* measurement must never break the page */ }
+})();
+</script>
+<!-- End Google Tag Manager -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Agent Peel in Your Classroom | Printable Science Mysteries Ages 8–12</title>
@@ -51,6 +75,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What ages is Agent Peel for?","acceptedAnswer":{"@type":"Answer","text":"Ages 8–12, roughly grades 3–6. An adult supervises every experiment."}},{"@type":"Question","name":"Can I share Agent Peel with other teachers?","acceptedAnswer":{"@type":"Answer","text":"A classroom license covers one classroom for one school year. Please send colleagues to this page instead of forwarding PDFs."}},{"@type":"Question","name":"How is a classroom license delivered?","acceptedAnswer":{"@type":"Answer","text":"By email download link after checkout. Digital downloads are final sale; if a file does not arrive or arrives corrupted, we will resend it or refund you."}}]}</script>
 </head>
 <body>
+<!-- End Google Tag Manager (noscript) -->
 <header><a href="index.html">Agent Peel — The Kitchen Files</a></header>
 <main>
 <div class="label">For teachers</div>

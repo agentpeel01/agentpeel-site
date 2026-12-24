@@ -1,6 +1,30 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7M64KDWLC3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7M64KDWLC3');
+</script>
+<!-- Agent Peel measurement: first-touch UTM capture (session only) -->
+<script>
+(function () {
+  try {
+    var key = 'ap_utm_first_touch';
+    if (sessionStorage.getItem(key)) return; // first touch wins for the session
+    var q = new URLSearchParams(location.search), u = {}, found = false;
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
+      var v = (q.get(k) || '').trim().toLowerCase();
+      if (/^[a-z0-9][a-z0-9_-]{0,63}$/.test(v)) { u[k] = v; found = true; }
+    });
+    if (found) sessionStorage.setItem(key, JSON.stringify(u));
+  } catch (e) { /* measurement must never break the page */ }
+})();
+</script>
+<!-- End Google Tag Manager -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Case of the Unwanted Butter Monster — Agent Peel Case #10 | Printable Science Mystery for Ages 8–12</title>
@@ -33,6 +57,7 @@ nav.prevnext{display:flex;justify-content:space-between;gap:1rem;margin-top:1.5r
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Agent Peel Case #10: The Case of the Unwanted Butter Monster", "description": "Agent Peel Case #10: The Case of the Unwanted Butter Monster \u2014 a printable kitchen-science mystery for ages 8\u201312. Shaking cream into butter. 20-page PDF, print at home, adult supervision. $2.99 instant download.", "image": "https://agentpeel-delivery.vercel.app/images/file_10.webp", "brand": {"@type": "Brand", "name": "Agent Peel"}, "offers": {"@type": "Offer", "url": "https://www.agentpeel.com/case-10.html", "priceCurrency": "USD", "price": "2.99", "availability": "https://schema.org/InStock", "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": ["US", "GB", "CA", "AU", "NZ", "IE", "IL"], "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted", "merchantReturnLink": "https://www.agentpeel.com/refunds.html", "description": "Final sale for digital downloads. A refund or replacement is provided only if the file is not delivered or arrives corrupted or defective and a working replacement cannot be provided."}, "shippingDetails": [{"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": 0, "currency": "USD"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "US"}, "deliveryTime": {"@type": "ShippingDeliveryTime", "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}, "transitTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}}}, {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": 0, "currency": "USD"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "GB"}, "deliveryTime": {"@type": "ShippingDeliveryTime", "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}, "transitTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}}}, {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": 0, "currency": "USD"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "CA"}, "deliveryTime": {"@type": "ShippingDeliveryTime", "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}, "transitTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}}}, {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": 0, "currency": "USD"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "AU"}, "deliveryTime": {"@type": "ShippingDeliveryTime", "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}, "transitTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}}}, {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": 0, "currency": "USD"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "NZ"}, "deliveryTime": {"@type": "ShippingDeliveryTime", "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}, "transitTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}}}, {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": 0, "currency": "USD"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "IE"}, "deliveryTime": {"@type": "ShippingDeliveryTime", "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}, "transitTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}}}, {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": 0, "currency": "USD"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "IL"}, "deliveryTime": {"@type": "ShippingDeliveryTime", "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}, "transitTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}}}]}}</script>
 </head>
 <body>
+<!-- End Google Tag Manager (noscript) -->
 <header><a href="index.html">Agent Peel — The Kitchen Files</a></header>
 <main>
 <div class="hero">

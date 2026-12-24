@@ -1,11 +1,29 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-NL4RJ3CH');</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7M64KDWLC3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7M64KDWLC3');
+</script>
+<!-- Agent Peel measurement: first-touch UTM capture (session only) -->
+<script>
+(function () {
+  try {
+    var key = 'ap_utm_first_touch';
+    if (sessionStorage.getItem(key)) return; // first touch wins for the session
+    var q = new URLSearchParams(location.search), u = {}, found = false;
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
+      var v = (q.get(k) || '').trim().toLowerCase();
+      if (/^[a-z0-9][a-z0-9_-]{0,63}$/.test(v)) { u[k] = v; found = true; }
+    });
+    if (found) sessionStorage.setItem(key, JSON.stringify(u));
+  } catch (e) { /* measurement must never break the page */ }
+})();
+</script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -338,8 +356,6 @@
 </head>
 <body>
 
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NL4RJ3CH"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div id="cookieModal" role="dialog" aria-modal="true" aria-labelledby="cookieModalTitle">
         <div class="modal-box">
@@ -763,12 +779,35 @@
       return;
     }
     status.textContent = 'Sending…';
+    var utm = {};
+    try { utm = JSON.parse(sessionStorage.getItem('ap_utm_first_touch') || '{}') || {}; } catch (e) { utm = {}; }
     fetch('https://agentpeel-delivery.vercel.app/api/free-case', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email, consent: true, website: honeypot, source: 'homepage' })
+      body: JSON.stringify({
+        email: email, consent: true, website: honeypot, source: 'homepage',
+        utm_source: utm.utm_source || null,
+        utm_medium: utm.utm_medium || null,
+        utm_campaign: utm.utm_campaign || null
+      })
     }).then(function (r) {
       if (!r.ok) throw new Error('failed');
+      if (!honeypot) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'free_case_signup',
+          utm_source: utm.utm_source || 'direct',
+          utm_medium: utm.utm_medium || '(none)',
+          utm_campaign: utm.utm_campaign || '(none)'
+        });
+        if (typeof gtag === 'function') {
+          gtag('event', 'free_case_signup', {
+            utm_source: utm.utm_source || 'direct',
+            utm_medium: utm.utm_medium || '(none)',
+            utm_campaign: utm.utm_campaign || '(none)'
+          });
+        }
+      }
       form.reset();
       status.textContent = 'Almost there — check your inbox and click the confirmation link, and Case #1 is yours.';
     }).catch(function () {
